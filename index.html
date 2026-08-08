@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy 18th Birthday 🎂🤍 | For My Safe Person</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+  
+  <!-- YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Canvas for Hearts & Particles -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Global Audio Control -->
+  <div class="audio-control-widget" id="audioWidget">
+    <button class="audio-toggle-btn" id="audioToggleBtn" title="Toggle Music">
+      <span class="audio-icon" id="audioIcon">🎵</span>
+      <span class="audio-pulse"></span>
+    </button>
+    <div class="audio-tooltip">Click for Music 💖</div>
+  </div>
+
+  <!-- Progress Bar (Visible after unlock) -->
+  <div class="app-progress-bar" id="appProgressBar">
+    <div class="progress-dot active" data-step="1">Lock</div>
+    <div class="progress-dot" data-step="2">Welcome</div>
+    <div class="progress-dot" data-step="3">Cake</div>
+    <div class="progress-dot" data-step="4">Scrapbook</div>
+    <div class="progress-dot" data-step="5">Gifts</div>
+    <div class="progress-dot" data-step="10">Secret</div>
+    <div class="progress-dot" data-step="11">Final</div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="app-container">
+
+    <!-- 1. LOCK SCREEN -->
+    <section class="screen active" id="screen-lock">
+      <div class="wallpaper-overlay"></div>
+      <div class="lock-card glass-panel">
+        <div class="avatar-holder">
+          <div class="polaroid-mini">
+            <div class="polaroid-img-box mini-avatar">
+              <span class="avatar-emoji">🎂</span>
+            </div>
+          </div>
+        </div>
+        <h2 class="lock-title font-handwriting">For My Safe Person 🫶🏻</h2>
+        <p class="lock-subtitle">Something special for the girl who's officially 18 now.</p>
+        <p class="lock-instruction">Enter the secret code to unlock your birthday surprise.</p>
+
+        <!-- PIN Display -->
+        <div class="pin-display" id="pinDisplay">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <!-- Keypad -->
+        <div class="keypad">
+          <button class="key-btn" data-key="1">1</button>
+          <button class="key-btn" data-key="2">2</button>
+          <button class="key-btn" data-key="3">3</button>
+          <button class="key-btn" data-key="4">4</button>
+          <button class="key-btn" data-key="5">5</button>
+          <button class="key-btn" data-key="6">6</button>
+          <button class="key-btn" data-key="7">7</button>
+          <button class="key-btn" data-key="8">8</button>
+          <button class="key-btn" data-key="9">9</button>
+          <button class="key-btn key-action" id="keyHint" title="Show Hint">💡</button>
+          <button class="key-btn" data-key="0">0</button>
+          <button class="key-btn key-action" id="keyDelete">⌫</button>
+        </div>
+
+        <div class="hint-text hidden" id="hintText">
+          Hint: You already know this one. 🤭<br>
+          The year I fell in love with you.<br>
+          The year when I became we.
+        </div>
+
+        <div class="feedback-text hidden" id="lockFeedback"></div>
+      </div>
+    </section>
+
+    <!-- 2. WELCOME PAGE -->
+    <section class="screen" id="screen-welcome">
+      <div class="welcome-card glass-panel scrapbook-bg">
+        <div class="tape-strip top-left"></div>
+        <div class="tape-strip top-right"></div>
+
+        <div class="sticker-badge float-animation">✨ You're officially 18! ✨</div>
+
+        <div class="illustration-box">
+          <div class="cute-gift-illustration">
+            <div class="gift-box-wrapper">
+              <div class="gift-lid"></div>
+              <div class="gift-box"></div>
+              <div class="gift-ribbon"></div>
+            </div>
+            <div class="sparkles-group">
+              <span>🌸</span><span>✨</span><span>💖</span>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="main-heading font-handwriting">Happy 18th Birthday, Choegoui Seonmul</h1>
+        
+        <p class="welcome-msg">
+          <strong>An adult on paper...</strong><br>
+          <em>...but still my favourite jealousy kid 🤍</em>
+        </p>
+
+        <p class="welcome-supporting-msg">
+          You spend so much time making sure someone else is okay, so today, you're not allowed to worry about anyone else.<br><br>
+          Today is your turn to sit back, smile, and let someone celebrate YOU.
+        </p>
+
+        <p class="question-prompt font-handwriting">Ready to see what I made for you?</p>
+
+        <div class="decision-buttons" id="decisionContainer">
+          <button class="btn btn-primary btn-sparkle" id="btnYes">Of course! 🥹</button>
+          <button class="btn btn-secondary" id="btnNo">Nope 😭</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BIRTHDAY CAKE PAGE -->
+    <section class="screen" id="screen-cake">
+      <div class="cake-card glass-panel scrapbook-bg">
+        <div class="tape-strip top-center"></div>
+
+        <div class="screen-badge">18 candles. One very special person. 🎂</div>
+        <h2 class="section-title font-handwriting">Okay, birthday girl... 🎂</h2>
+        <p class="cake-instruction">Close your eyes, make a wish, and blow out the candles.</p>
+
+        <!-- Interactive 3D CSS Birthday Cake -->
+        <div class="cake-display">
+          <div class="cake-container">
+            <!-- Candles -->
+            <div class="candles-row" id="candlesRow">
+              <div class="candle active" data-id="1">
+                <div class="flame"></div>
+                <div class="wick"></div>
+                <div class="candle-stick stripe-pink"></div>
+              </div>
+              <div class="candle active" data-id="2">
+                <div class="flame"></div>
+                <div class="wick"></div>
+                <div class="candle-stick stripe-yellow"></div>
+              </div>
+              <div class="candle active" data-id="3">
+                <div class="flame"></div>
+                <div class="wick"></div>
+                <div class="candle-stick stripe-mint"></div>
+              </div>
+            </div>
+
+            <!-- Cake Tiers -->
+            <div class="cake-tier tier-top">
+              <div class="frosting-drips">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="cherries">🍒 🍓 🍒</div>
+            </div>
+            <div class="cake-tier tier-bottom">
+              <div class="frosting-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="sprinkles">✨ 🌸 ✨ 🌸 ✨</div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <div class="birthday-greeting-card" id="cakeGreetingCard">
+          <p>Make this one count. You only turn 18 once. 🤍</p>
+        </div>
+
+        <button class="btn btn-primary btn-next" id="cakeNextBtn">NEXT →</button>
+      </div>
+    </section>
+      <!-- 4. SCRAPBOOK PAGE (18 Little Things About You) -->
+    <section class="screen" id="screen-scrapbook">
+      <div class="scrapbook-main-card glass-panel scrapbook-bg">
+        <div class="tape-strip top-right"></div>
+        <div class="tape-strip top-left"></div>
+
+        <div class="scrapbook-header">
+          <h2 class="section-title font-handwriting">18 Little Things About You 📖</h2>
+          <p class="scrapbook-sub">Because you're turning 18, so obviously I had to find 18 reasons to appreciate you.</p>
+        </div>
+
+        <!-- Scrapbook Memory Card Box -->
+        <div class="scrapbook-memory-box">
+          <div class="box-header-badge">
+            <span class="box-badge-icon">📦</span>
+            <span class="box-badge-text font-handwriting">Memory Card Box (18 Cards Inside) 🎀</span>
+          </div>
+
+          <!-- 18 Interactive Scrapbook Cards Grid -->
+          <div class="reasons-grid">
+            <!-- Card 01 -->
+            <div class="reason-flip-wrap tilt-1">
+              <input class="reason-toggle" type="checkbox" id="reason-01">
+              <label class="reason-card" for="reason-01">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">01</span>
+                    <span class="card-sticker">✨</span>
+                    <span class="reason-title font-handwriting">You Notice Everything</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">You somehow notice when something is wrong even when nobody says anything.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 02 -->
+            <div class="reason-flip-wrap tilt-2">
+              <input class="reason-toggle" type="checkbox" id="reason-02">
+              <label class="reason-card" for="reason-02">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">02</span>
+                    <span class="card-sticker">🍕</span>
+                    <span class="reason-title font-handwriting">The Food Checks 😂</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">Did you eat? Did you reach home? Did you sleep? Your unofficial mom duties never end.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 03 -->
+            <div class="reason-flip-wrap tilt-3">
+              <input class="reason-toggle" type="checkbox" id="reason-03">
+              <label class="reason-card" for="reason-03">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">03</span>
+                    <span class="card-sticker">💖</span>
+                    <span class="reason-title font-handwriting">You Worry</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">You worry about people more than you probably realize.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 04 -->
+            <div class="reason-flip-wrap tilt-4">
+              <input class="reason-toggle" type="checkbox" id="reason-04">
+              <label class="reason-card" for="reason-04">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">04</span>
+                    <span class="card-sticker">💡</span>
+                    <span class="reason-title font-handwriting">You Give Advice</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">Even when I didn't ask for it... somehow you were probably right. 😭</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 05 -->
+            <div class="reason-flip-wrap tilt-1">
+              <input class="reason-toggle" type="checkbox" id="reason-05">
+              <label class="reason-card" for="reason-05">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">05</span>
+                    <span class="card-sticker">🌸</span>
+                    <span class="reason-title font-handwriting">You Listen</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">You actually listen instead of just waiting for your turn to talk.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 06 -->
+            <div class="reason-flip-wrap tilt-2">
+              <input class="reason-toggle" type="checkbox" id="reason-06">
+              <label class="reason-card" for="reason-06">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">06</span>
+                    <span class="card-sticker">📝</span>
+                    <span class="reason-title font-handwriting">You Remember</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">You remember the tiny things people casually mention.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 07 -->
+            <div class="reason-flip-wrap tilt-3">
+              <input class="reason-toggle" type="checkbox" id="reason-07">
+              <label class="reason-card" for="reason-07">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">07</span>
+                    <span class="card-sticker">🛡️</span>
+                    <span class="reason-title font-handwriting">You Protect</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">You have this quiet way of looking out for the people you care about.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 08 -->
+            <div class="reason-flip-wrap tilt-4">
+              <input class="reason-toggle" type="checkbox" id="reason-08">
+              <label class="reason-card" for="reason-08">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">08</span>
+                    <span class="card-sticker">💬</span>
+                    <span class="reason-title font-handwriting">You Check In</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">Sometimes one simple 'are you okay?' from you is enough.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 09 -->
+            <div class="reason-flip-wrap tilt-1">
+              <input class="reason-toggle" type="checkbox" id="reason-09">
+              <label class="reason-card" for="reason-09">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">09</span>
+                    <span class="card-sticker">☀️</span>
+                    <span class="reason-title font-handwriting">You Make Things Feel Okay</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">Talking to you somehow makes things feel a little lighter.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 10 -->
+            <div class="reason-flip-wrap tilt-2">
+              <input class="reason-toggle" type="checkbox" id="reason-10">
+              <label class="reason-card" for="reason-10">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">10</span>
+                    <span class="card-sticker">🤪</span>
+                    <span class="reason-title font-handwriting">You're Ridiculous 😂</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">Being everyone's mom doesn't stop you from being completely chaotic.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 11 -->
+            <div class="reason-flip-wrap tilt-3">
+              <input class="reason-toggle" type="checkbox" id="reason-11">
+              <label class="reason-card" for="reason-11">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">11</span>
+                    <span class="card-sticker">🫶🏻</span>
+                    <span class="reason-title font-handwriting">You Make People Feel Safe</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">Being able to be myself around you is something I never want to take for granted.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 12 -->
+            <div class="reason-flip-wrap tilt-4">
+              <input class="reason-toggle" type="checkbox" id="reason-12">
+              <label class="reason-card" for="reason-12">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">12</span>
+                    <span class="card-sticker">⌛</span>
+                    <span class="reason-title font-handwriting">You're Patient</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">Somehow you've survived me this long. Honestly, impressive.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 13 -->
+            <div class="reason-flip-wrap tilt-1">
+              <input class="reason-toggle" type="checkbox" id="reason-13">
+              <label class="reason-card" for="reason-13">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">13</span>
+                    <span class="card-sticker">❤️</span>
+                    <span class="reason-title font-handwriting">You Care Deeply</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">You care about people in a way that shows up in the smallest things.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 14 -->
+            <div class="reason-flip-wrap tilt-2">
+              <input class="reason-toggle" type="checkbox" id="reason-14">
+              <label class="reason-card" for="reason-14">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">14</span>
+                    <span class="card-sticker">🎀</span>
+                    <span class="reason-title font-handwriting">You Show Up</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">When it matters, you're there.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 15 -->
+            <div class="reason-flip-wrap tilt-3">
+              <input class="reason-toggle" type="checkbox" id="reason-15">
+              <label class="reason-card" for="reason-15">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">15</span>
+                    <span class="card-sticker">⭐</span>
+                    <span class="reason-title font-handwriting">You Make Ordinary Days Better</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">Sometimes you don't even realize you've made a normal day into a good memory.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 16 -->
+            <div class="reason-flip-wrap tilt-4">
+              <input class="reason-toggle" type="checkbox" id="reason-16">
+              <label class="reason-card" for="reason-16">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">16</span>
+                    <span class="card-sticker">🏡</span>
+                    <span class="reason-title font-handwriting">You're Family</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">Some friendships slowly stop feeling like friendships and start feeling like family.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 17 -->
+            <div class="reason-flip-wrap tilt-1">
+              <input class="reason-toggle" type="checkbox" id="reason-17">
+              <label class="reason-card" for="reason-17">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">17</span>
+                    <span class="card-sticker">🤍</span>
+                    <span class="reason-title font-handwriting">You're My Safe Person</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">You're one of the people I know I can turn to when I don't know what to do.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+            <!-- Card 18 -->
+            <div class="reason-flip-wrap tilt-2">
+              <input class="reason-toggle" type="checkbox" id="reason-18">
+              <label class="reason-card" for="reason-18">
+                <span class="reason-card-inner">
+                  <span class="reason-card-face reason-card-front">
+                    <span class="card-tape"></span>
+                    <span class="reason-num">18</span>
+                    <span class="card-sticker">🌟</span>
+                    <span class="reason-title font-handwriting">You're You</span>
+                    <span class="card-tap-prompt font-handwriting">Tap to flip →</span>
+                  </span>
+                  <span class="reason-card-face reason-card-back">
+                    <span class="reason-back-label font-handwriting">WHY?</span>
+                    <span class="reason-text">And honestly, that's my favorite thing about you.</span>
+                    <span class="card-close-btn font-handwriting">↩ Tap to flip back</span>
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+          
+        </div>
+
+        <div class="scrapbook-note-card font-handwriting text-center">
+          <p>18 things.<br>And somehow that still isn't enough. 🤍</p>
+        </div>
+
+        <button class="btn btn-primary btn-next" id="scrapbookNextBtn">NEXT →</button>
+      </div>
+    </section>
+
+    <!-- 5. GIFT MENU PAGE -->
+    <section class="screen" id="screen-gifts">
+      <div class="gifts-card glass-panel scrapbook-bg">
+        <div class="tape-strip top-center"></div>
+
+        <h2 class="section-title font-handwriting">Your 18th Birthday Gifts 🎁</h2>
+        <p class="gifts-sub">Because turning 18 deserves more than one little birthday message.<br>Choose one to open.</p>
+
+        <!-- 4 Interactive Gift Cards Grid -->
+        <div class="gift-menu-grid">
+          
+          <!-- Card 1: 18 Things About You -->
+          <div class="gift-card-item" id="giftCardPhotos">
+            <div class="gift-card-inner">
+              <div class="gift-card-icon">🎀</div>
+              <h3 class="gift-card-title font-handwriting">18 Things About You 🎀</h3>
+              <p class="gift-card-desc">Little things I hope you never forget about yourself.</p>
+              <div class="gift-badge-status" id="statusPhotos">Tap to Open 🎁</div>
+            </div>
+          </div>
+
+          <!-- Card 2: Letter -->
+          <div class="gift-card-item" id="giftCardLetter">
+            <div class="gift-card-inner">
+              <div class="gift-card-icon">💌</div>
+              <h3 class="gift-card-title font-handwriting">A Letter For You 💌</h3>
+              <p class="gift-card-desc">Things I probably don't say enough.</p>
+              <div class="gift-badge-status" id="statusLetter">Tap to Open 🎁</div>
+            </div>
+          </div>
+
+          <!-- Card 3: Song -->
+          <div class="gift-card-item" id="giftCardSong">
+            <div class="gift-card-inner">
+              <div class="gift-card-icon">🎵</div>
+              <h3 class="gift-card-title font-handwriting">Your Birthday Song 🎵</h3>
+              <p class="gift-card-desc">A little soundtrack for your 18th.</p>
+              <div class="gift-badge-status" id="statusSong">Tap to Open 🎁</div>
+            </div>
+          </div>
+
+          <!-- Card 4: Special Memory -->
+          <div class="gift-card-item" id="giftCardMemory">
+            <div class="gift-card-inner">
+              <div class="gift-card-icon">⭐</div>
+              <h3 class="gift-card-title font-handwriting">One Special Memory ⭐</h3>
+              <p class="gift-card-desc">One story I wanted to keep here.</p>
+              <div class="gift-badge-status" id="statusMemory">Tap to Open 🎁</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="secret-unlock-prompt" id="secretPrompt">
+          <p>🎁 Open all 4 gifts above to reveal your final <strong>Secret Gift</strong>!</p>
+        </div>
+
+        <button class="btn btn-accent btn-secret disabled" id="btnSecretGift">
+          Go To Secret Gift 🎁 ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. SUB-PAGE: REMINDERS (Replaces Photo Gallery) -->
+    <section class="screen" id="screen-sub-photos">
+      <div class="sub-screen-card glass-panel scrapbook-bg">
+        <button class="btn-back" id="backFromPhotos">← Back to Gifts</button>
+        <h2 class="section-title font-handwriting">Things I Hope You Remember 🤍</h2>
+        <p class="sub-desc">Not pictures. Just little reminders.</p>
+
+        <!-- 8 Paper Reminder Cards -->
+        <div class="reminders-grid">
+          
+          <div class="reminder-card">
+            <div class="tape-strip top-center-small"></div>
+            <p class="reminder-text font-handwriting">"You are allowed to be taken care of too." 💖</p>
+          </div>
+
+          <div class="reminder-card">
+            <div class="tape-strip top-center-small"></div>
+            <p class="reminder-text font-handwriting">"You don't always have to be the strong one." 🌸</p>
+          </div>
+
+          <div class="reminder-card">
+            <div class="tape-strip top-center-small"></div>
+            <p class="reminder-text font-handwriting">"You don't have to have everything figured out just because you're 18." ✨</p>
+          </div>
+
+          <div class="reminder-card">
+            <div class="tape-strip top-center-small"></div>
+            <p class="reminder-text font-handwriting">"You can grow without changing who you are." 🌿</p>
+          </div>
+
+          <div class="reminder-card">
+            <div class="tape-strip top-center-small"></div>
+            <p class="reminder-text font-handwriting">"You deserve the same kindness you give everyone else." 🤍</p>
+          </div>
+
+          <div class="reminder-card">
+            <div class="tape-strip top-center-small"></div>
+            <p class="reminder-text font-handwriting">"You deserve people who check on you too." 🫶🏻</p>
+          </div>
+
+          <div class="reminder-card">
+            <div class="tape-strip top-center-small"></div>
+            <p class="reminder-text font-handwriting">"You deserve rest." 🧸</p>
+          </div>
+
+          <div class="reminder-card">
+            <div class="tape-strip top-center-small"></div>
+            <p class="reminder-text font-handwriting">"You deserve to be celebrated." 🎉</p>
+          </div>
+
+        </div>
+
+        <div class="gallery-closing-note font-handwriting">
+          "And whenever you forget any of these things... come back here. 🤍"
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SUB-PAGE: LETTER -->
+    <section class="screen" id="screen-sub-letter">
+      <div class="sub-screen-card glass-panel scrapbook-bg">
+        <button class="btn-back" id="backFromLetter">← Back to Gifts</button>
+        
+        <div class="vintage-letter-card">
+          <div class="wax-seal">💌</div>
+          <h2 class="letter-heading font-handwriting">Okay... Now The Serious Part 💌</h2>
+          
+          <div class="typewriter-container font-handwriting" id="typewriterBox">
+            <!-- Text typed dynamically via JS -->
+          </div>
+
+          <div class="letter-actions">
+            <button class="btn btn-secondary btn-sm" id="btnReplayLetter">Replay Typing ✍️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SUB-PAGE: SONG PLAYER -->
+    <section class="screen" id="screen-sub-song">
+      <div class="sub-screen-card glass-panel scrapbook-bg">
+        <button class="btn-back" id="backFromSong">← Back to Gifts</button>
+
+        <h2 class="section-title font-handwriting">A Little Song For You 🎵</h2>
+        <p class="sub-desc">Because every 18th birthday needs a soundtrack.<br>Put this on, forget everything for a minute, and just enjoy your day.</p>
+
+        <!-- Embedded YouTube Video Player with enablejsapi=1 -->
+        <div class="youtube-player-container">
+          <iframe id="ytPlayer" width="560" height="315" src="https://www.youtube.com/embed/6k8cpUkKK4c?si=n0rU4VS3qLKHmeow&amp;start=37" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <div class="vinyl-player-card">
+          <!-- Floating Music Notes Container -->
+          <div class="floating-notes-container" id="floatingNotesContainer"></div>
+
+          <div class="turntable-base">
+            <div class="vinyl-disc" id="vinylDisc">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-center-label">
+                <span>🤍</span>
+                <small>FOR YOU</small>
+              </div>
+            </div>
+            <div class="tonearm" id="toneArm"></div>
+          </div>
+
+          <div class="song-info">
+            <h3 class="song-title font-handwriting">"Count on Me"</h3>
+            <p class="song-artist">Bruno Mars | For You 🤍</p>
+          </div>
+
+          <!-- Song Progress Bar -->
+          <div class="song-progress-box">
+            <span id="songCurrentTime">0:37</span>
+            <div class="song-progress-bar">
+              <div class="song-progress-fill" id="songProgressFill"></div>
+            </div>
+            <span id="songTotalTime">3:15</span>
+          </div>
+
+          <!-- Player Controls -->
+          <div class="player-controls">
+            <button class="player-btn" id="btnPlaySong">▶ Play Song</button>
+          </div>
+
+          <div class="lyrics-card font-handwriting">
+            <p>"You can count on me like one, two, three... I'll be there." 🎶💖</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SUB-PAGE: SPECIAL MEMORY -->
+    <section class="screen" id="screen-sub-memory">
+      <div class="sub-screen-card glass-panel scrapbook-bg">
+        <button class="btn-back" id="backFromMemory">← Back to Gifts</button>
+
+        <div class="special-memory-card">
+          <div class="tape-strip top-center"></div>
+          <span class="memory-badge">⭐ One Of My Favorites ⭐</span>
+
+          <h2 class="section-title font-handwriting">One Of My Favorites ⭐</h2>
+          <p class="sub-desc">Some memories don't need a picture to stay with you.</p>
+
+          <div class="memory-story-box">
+            <p class="memory-text">
+              "You being with me during hard days like the days when I thought to end it. You were there even when I wanted it to end. You scolded me, told me that I was amazing. Well that was the best moment maybe that was the time I feel for you again."
+            </p>
+
+            <p class="memory-playful-line font-handwriting">
+              And yes, I will probably bring this memory up again someday. 😂
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. SECRET GIFT PAGE -->
+    <section class="screen" id="screen-secret">
+      <div class="secret-card glass-panel scrapbook-bg">
+        <div class="tape-strip top-center"></div>
+
+        <h2 class="section-title font-handwriting">Okay... One Last Thing 🎁</h2>
+        <p class="secret-sub">You thought that was everything?<br><strong>Nope.</strong></p>
+
+        <div class="secret-intro-msg">
+          <p>
+            You're 18 now.<br><br>
+            And because you've spent so much time taking care of everyone else...<br><br>
+            this little surprise is just for you.
+          </p>
+          <p class="secret-instruction-text"><strong>Open the box.</strong></p>
+        </div>
+
+        <!-- Mystery Gift Box -->
+        <div class="mystery-box-container" id="mysteryBoxContainer">
+          <div class="mystery-gift-box" id="mysteryGiftBox">
+            <div class="box-lid">
+              <div class="box-ribbon-bow">🎀</div>
+            </div>
+            <div class="box-body">
+              <div class="box-ribbon-vertical"></div>
+              <div class="box-ribbon-horizontal"></div>
+              <div class="box-question">?</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secret Gift Reveal Modal / Card (Hidden initially) -->
+        <div class="secret-reveal-card hidden" id="secretRevealCard">
+          <div class="reveal-badge">✨ UNLOCKED! ✨</div>
+          <h3 class="reveal-heading font-handwriting">Surprise! 🥹🤍</h3>
+          
+          <div class="voucher-box">
+            <div class="voucher-header">A GIFT JUST FOR YOU</div>
+            <div class="voucher-body">
+              <p class="reveal-main-text">Because the person who is always giving deserves to receive something too.</p>
+              
+              <div class="actual-secret-gift-detail">
+                <ul>
+                  <li>✨ 1x Coupon for a day where YOU get taken care of 100%</li>
+                  <li>🍦 1x Favorite Dessert / Dinner on me</li>
+                  <li>🎬 Unlimited talks, laughs & movie nights anytime</li>
+                  <li>💖 Guaranteed support, love & protection forever!</li>
+                </ul>
+              </div>
+            </div>
+            <div class="voucher-footer font-handwriting">Okay, now you can cry. I won't tell anyone. 😭</div>
+          </div>
+
+          <button class="btn btn-primary btn-next" id="secretNextBtn">NEXT →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FINAL PAGE -->
+    <section class="screen" id="screen-final">
+      <div class="final-card glass-panel scrapbook-bg">
+        <div class="tape-strip top-left"></div>
+        <div class="tape-strip top-right"></div>
+
+        <div class="final-header">
+          <div class="crown-badge">👑🎂👑</div>
+          <h1 class="final-heading font-handwriting">Happy 18th Birthday 🎂🤍</h1>
+          
+          <div class="final-story-block">
+            <p class="final-main-line">18 years of you.<br>And now a whole new chapter begins.</p>
+            <p class="final-sub-line">Here's to growing up without growing apart.</p>
+            
+            <div class="final-toast font-handwriting">
+              To new memories.<br>
+              To new adventures.<br>
+              To all the things waiting for you.<br>
+              To becoming everything you want to be.
+            </div>
+
+            <div class="final-reassurance">
+              <strong>You matter.</strong><br><br>
+              <strong>You are appreciated.</strong><br><br>
+              <strong>You deserve to be taken care of too.</strong><br><br>
+              And you never have to take care of everyone alone.
+            </div>
+
+            <p class="final-playful font-handwriting">
+              You're officially 18 now...<br>
+              but you'll always be my favorite unofficial mom. 😂🫶🏻
+            </p>
+
+            <p class="final-wish font-handwriting">
+              Happy Birthday<br><br>
+              Here's to 18. 🤍
+            </p>
+
+            <div class="final-signature font-handwriting">
+              With lots of love,<br>
+              Your Yeoja Chingu<br><br>
+              Love you to the moon and back
+            </div>
+          </div>
+        </div>
+
+        <div class="final-actions">
+          <button class="btn btn-primary btn-sparkle" id="btnReplayAll">Replay Our Memories ↻</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal for Photo Zoom (Preserved for compatibility) -->
+  <div class="lightbox-modal hidden" id="lightboxModal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose">&times;</button>
+      <div class="lightbox-polaroid polaroid-frame">
+        <div class="lightbox-img-area" id="lightboxImgArea">
+          <span class="lightbox-emoji" id="lightboxEmoji">🖼️</span>
+        </div>
+        <div class="lightbox-caption font-handwriting" id="lightboxCaption">Caption</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
